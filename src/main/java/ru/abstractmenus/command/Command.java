@@ -145,7 +145,7 @@ public class Command {
                     ? values.subList(1, values.size())
                     : Collections.emptyList();
 
-            return new Command(values.getFirst(), aliases, Collections.emptyList(),
+            return new Command(values.get(0), aliases, Collections.emptyList(),
                     Colors.of(defMsg), Colors.of(defHelp), false);
         }
 

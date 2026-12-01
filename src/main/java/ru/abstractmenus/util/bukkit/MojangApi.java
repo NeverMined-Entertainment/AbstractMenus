@@ -43,7 +43,7 @@ public final class MojangApi {
         return null;
     }
 
-    public static String getTexture(UUID premiumUuid) {
+    public static ProfileProperty getTextureProperty(UUID premiumUuid) {
         String url = String.format(SKIN_URL, clearUUID(premiumUuid));
 
         try (InputStream in = openConnection(url)) {
@@ -55,10 +55,15 @@ public final class MojangApi {
                 if (object.has("properties")) {
                     JsonArray propArr = object.get("properties").getAsJsonArray();
 
-                    if (propArr.size() > 0) {
-                        JsonObject properties = object.get("properties").getAsJsonArray().get(0).getAsJsonObject();
-
-                        return properties.get("value").getAsString();
+                    for (int i = 0; i < propArr.size(); i++) {
+                        JsonObject prop = propArr.get(i).getAsJsonObject();
+                        if (prop.has("name") && "textures".equals(prop.get("name").getAsString()) && prop.has("value")) {
+                            String value = prop.get("value").getAsString();
+                            String signature = prop.has("signature") && !prop.get("signature").isJsonNull()
+                                    ? prop.get("signature").getAsString()
+                                    : null;
+                            return new ProfileProperty("textures", value, signature);
+                        }
                     }
                 }
             }
@@ -69,6 +74,11 @@ public final class MojangApi {
         return null;
     }
 
+    public static String getTexture(UUID premiumUuid) {
+        ProfileProperty property = getTextureProperty(premiumUuid);
+        return property != null ? property.getValue() : null;
+    }
+
     public static String getSkinUrl(UUID premiumUuid) {
         return textureToUrl(getTexture(premiumUuid));
     }
@@ -76,7 +86,7 @@ public final class MojangApi {
     public static PlayerProfile createProfile(String skinUrl) {
         PlayerProfile profile = Bukkit.createProfile(generateUUID(skinUrl), "");
 
-        byte[] prop = String.format("{textures:{SKIN:{url:\"%s\"}}}", skinUrl).getBytes(StandardCharsets.UTF_8);
+        byte[] prop = String.format("{\"textures\":{\"SKIN\":{\"url\":\"%s\"}}}", skinUrl).getBytes(StandardCharsets.UTF_8);
         String encodedData = Base64.getEncoder().encodeToString(prop);
         profile.setProperty(new ProfileProperty("textures", encodedData));
 
@@ -85,15 +95,13 @@ public final class MojangApi {
 
     public static PlayerProfile loadProfileWithSkin(String playerName) {
         UUID uuid = MojangApi.getUUID(playerName);
-        PlayerProfile profile = null;
+        if (uuid == null) return null;
 
-        if (uuid != null) {
-            String url = MojangApi.getSkinUrl(uuid);
+        ProfileProperty property = MojangApi.getTextureProperty(uuid);
+        if (property == null) return null;
 
-            if (url != null)
-                profile = MojangApi.createProfile(url);
-        }
-
+        PlayerProfile profile = Bukkit.createProfile(uuid, playerName);
+        profile.setProperty(property);
         return profile;
     }
 

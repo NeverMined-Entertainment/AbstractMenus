@@ -2,8 +2,6 @@ package ru.abstractmenus.data.actions;
 
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Location;
-import org.bukkit.NamespacedKey;
-import org.bukkit.Registry;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import ru.abstractmenus.api.Action;
@@ -80,12 +78,10 @@ public class ActionSound implements Action {
         }
 
         private boolean isValidSoundName(String name) {
-            NamespacedKey namespacedKey = NamespacedKey.fromString(name);
-            if (namespacedKey == null) {
+            if (name == null || name.isEmpty()) {
                 return false;
             }
-
-            return StringUtil.contains(name, '%') || Registry.SOUNDS.get(namespacedKey) != null;
+            return StringUtil.contains(name, '%') || TypeSound.resolveSound(name) != null;
         }
 
         @SuppressWarnings("unchecked")

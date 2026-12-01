@@ -41,7 +41,7 @@ public class PropFireworkData implements ItemProperty {
             fireworkMeta.setPower(power.getInt(player, menu));
             fireworkMeta.addEffects(effects);
         } else if (meta instanceof FireworkEffectMeta effectMeta && !effects.isEmpty()) {
-            effectMeta.setEffect(effects.getFirst());
+            effectMeta.setEffect(effects.get(0));
         }
     }
 

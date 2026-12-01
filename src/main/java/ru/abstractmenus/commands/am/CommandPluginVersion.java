@@ -12,10 +12,9 @@ public class CommandPluginVersion extends Command {
     }
 
     @Override
-    @SuppressWarnings("UnstableApiUsage")
     public void execute(CommandSender sender, String[] args) {
-        String pluginVersion = AbstractMenus.instance().getPlugin().getPluginMeta().getVersion();
-        sender.sendRichMessage("<b><green>[AbstractMenus] version: " + pluginVersion);
+        String pluginVersion = AbstractMenus.instance().getPlugin().getDescription().getVersion();
+        sender.sendMessage(Colors.of("&a&l[AbstractMenus] version: " + pluginVersion));
     }
 
 }

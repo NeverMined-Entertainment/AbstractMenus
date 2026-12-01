@@ -1,6 +1,5 @@
 package ru.abstractmenus.listeners;
 
-import io.papermc.paper.event.player.AsyncChatEvent;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
@@ -11,12 +10,12 @@ import ru.abstractmenus.util.bukkit.BukkitTasks;
 public class ChatListener implements Listener {
 
     @EventHandler
-    public void onChat(AsyncChatEvent event) {
+    public void onChat(AsyncPlayerChatEvent event) {
         ActionInputChat.InputAction action = MenuManager.instance()
                 .getAndRemoveInputAction(event.getPlayer());
 
         if (action != null) {
-            BukkitTasks.runTask(() -> action.input(event.signedMessage().message()));
+            BukkitTasks.runTask(() -> action.input(event.getMessage()));
             event.setCancelled(true);
         }
     }

@@ -1,7 +1,6 @@
 package ru.abstractmenus.services;
 
 import com.destroystokyo.paper.profile.PlayerProfile;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -10,17 +9,14 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import ru.abstractmenus.api.Logger;
 import ru.abstractmenus.util.bukkit.MojangApi;
 import ru.abstractmenus.util.bukkit.BukkitTasks;
-import ru.abstractmenus.util.StringUtil;
+import ru.abstractmenus.util.bukkit.Skulls;
 
 import java.util.Map;
-import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 public final class ProfileStorage implements Listener {
 
     private static ProfileStorage instance;
-
-    public static final PlayerProfile DEF_PROFILE = Bukkit.createProfile(UUID.randomUUID(), StringUtil.generateRandom(16));
 
     private final Map<String, PlayerProfile> profiles = new ConcurrentHashMap<>();
 
@@ -67,6 +63,7 @@ public final class ProfileStorage implements Listener {
                 PlayerProfile fetched = MojangApi.loadProfileWithSkin(playerName);
                 if (fetched != null) {
                     add(playerName, fetched);
+                    Skulls.invalidatePlayerSkull(playerName);
                 }
             }
         });

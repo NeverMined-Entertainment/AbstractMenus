@@ -18,6 +18,7 @@ import ru.abstractmenus.hocon.api.serialize.NodeSerializeException;
 import ru.abstractmenus.hocon.api.source.ConfigSources;
 import ru.abstractmenus.api.inventory.Item;
 import ru.abstractmenus.api.inventory.ItemProperty;
+import ru.abstractmenus.data.properties.PropSkullOwner;
 import ru.abstractmenus.data.properties.PropTexture;
 import ru.abstractmenus.menu.AbstractMenu;
 import ru.abstractmenus.util.FileUtils;
@@ -193,6 +194,9 @@ public final class MenuManager {
                 for (ItemProperty itemProperty : item.getProperties().values()) {
                     if (itemProperty instanceof PropTexture propTexture) {
                         propTexture.warmup();
+                        count++;
+                    } else if (itemProperty instanceof PropSkullOwner propSkullOwner) {
+                        propSkullOwner.warmup();
                         count++;
                     }
                 }

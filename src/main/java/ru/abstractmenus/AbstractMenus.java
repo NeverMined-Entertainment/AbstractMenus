@@ -129,7 +129,7 @@ public final class AbstractMenus extends JavaPlugin implements AbstractMenusPlug
             BukkitTasks.setPlugin(this);
             BukkitTasks.setFoliaLib(foliaLib);
             TimeUtil.init(config);
-            MiniMessageUtil.init(config);
+            MiniMessageUtil.init(this, config);
             new VariableManagerImpl(config);
             new BungeeManager(this, config);
             ActionBar.init();
@@ -195,6 +195,7 @@ public final class AbstractMenus extends JavaPlugin implements AbstractMenusPlug
             BungeeManager.instance().stopOnlineTimer();
 
         VariableManagerImpl.instance().shutdown();
+        MiniMessageUtil.shutdown();
         Events.unregisterAll();
 
         getServer().getMessenger().unregisterIncomingPluginChannel(this, "BungeeCord");

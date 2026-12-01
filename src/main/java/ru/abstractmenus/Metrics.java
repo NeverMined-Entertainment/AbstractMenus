@@ -194,8 +194,8 @@ public class Metrics {
     public JsonObject getPluginData() {
         JsonObject data = new JsonObject();
 
-        String pluginName = plugin.getPluginMeta().getName();
-        String pluginVersion = plugin.getPluginMeta().getVersion();
+        String pluginName = plugin.getDescription().getName();
+        String pluginVersion = plugin.getDescription().getVersion();
 
         data.addProperty("pluginName", pluginName); // Append the name of the plugin
         data.addProperty("pluginVersion", pluginVersion); // Append the version of the plugin

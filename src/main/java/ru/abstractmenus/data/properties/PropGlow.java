@@ -43,12 +43,7 @@ public class PropGlow implements ItemProperty {
     @Override
     public void apply(ItemStack itemStack, ItemMeta meta, Player player, Menu menu) {
         if (glow.getBool(player, null)) {
-            if (durabilityEnch != null) {
-                meta.addEnchant(durabilityEnch, 1, true);
-            } else {
-                meta.addEnchant(Enchantment.UNBREAKING, 1, true);
-            }
-
+            meta.addEnchant(durabilityEnch != null ? durabilityEnch : Enchantment.DURABILITY, 1, true);
             meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
         }
     }

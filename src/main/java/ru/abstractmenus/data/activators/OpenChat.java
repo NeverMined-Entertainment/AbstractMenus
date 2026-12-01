@@ -1,6 +1,5 @@
 package ru.abstractmenus.data.activators;
 
-import io.papermc.paper.event.player.AsyncChatEvent;
 import ru.abstractmenus.hocon.api.ConfigNode;
 import ru.abstractmenus.hocon.api.serialize.NodeSerializeException;
 import ru.abstractmenus.hocon.api.serialize.NodeSerializer;
@@ -21,11 +20,11 @@ public class OpenChat extends Activator {
     }
 
     @EventHandler
-    public void onChat(AsyncChatEvent event) {
+    public void onChat(AsyncPlayerChatEvent event) {
         for (String str : messages) {
             String replaced = Handlers.getPlaceholderHandler().replace(event.getPlayer(), str);
 
-            if (event.signedMessage().message().equalsIgnoreCase(replaced)) {
+            if (event.getMessage().equalsIgnoreCase(replaced)) {
                 BukkitTasks.runTask(() -> openMenu(null, event.getPlayer()));
                 return;
             }

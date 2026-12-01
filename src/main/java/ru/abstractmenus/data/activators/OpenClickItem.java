@@ -2,6 +2,7 @@ package ru.abstractmenus.data.activators;
 
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import ru.abstractmenus.api.Activator;
@@ -27,10 +28,11 @@ public class OpenClickItem extends Activator {
     public void onInteract(PlayerInteractEvent event) {
         Player player = event.getPlayer();
 
+        Action action = event.getAction();
         if (items == null
                 || event.getItem() == null
                 || event.getHand() != EquipmentSlot.HAND
-                || !event.getAction().isRightClick()
+                || (action != Action.RIGHT_CLICK_AIR && action != Action.RIGHT_CLICK_BLOCK)
         ) {
             return;
         }

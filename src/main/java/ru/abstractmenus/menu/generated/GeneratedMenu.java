@@ -132,6 +132,20 @@ public class GeneratedMenu extends SimpleMenu {
     }
 
     @Override
+    protected void refreshSkullSlotIfMatching(int slot, Item item, Player player, String ownerLower) {
+        Object previous = currentObject;
+        Object ctx = slotContexts.get(slot);
+        if (ctx != null) {
+            currentObject = ctx;
+        }
+        try {
+            super.refreshSkullSlotIfMatching(slot, item, player, ownerLower);
+        } finally {
+            currentObject = previous;
+        }
+    }
+
+    @Override
     public GeneratedMenu clone() {
         return (GeneratedMenu) super.clone();
     }

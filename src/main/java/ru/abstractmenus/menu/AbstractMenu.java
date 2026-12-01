@@ -19,9 +19,11 @@ import ru.abstractmenus.datatype.TypeSlot;
 import ru.abstractmenus.menu.item.MenuItem;
 import ru.abstractmenus.data.Actions;
 import ru.abstractmenus.api.Activator;
+import ru.abstractmenus.api.inventory.ItemProperty;
 import ru.abstractmenus.api.inventory.Menu;
 import ru.abstractmenus.api.inventory.Item;
 import ru.abstractmenus.api.inventory.Slot;
+import ru.abstractmenus.data.properties.PropSkullOwner;
 import ru.abstractmenus.util.MiniMessageUtil;
 import ru.abstractmenus.util.SlotUtil;
 import ru.abstractmenus.util.TimeUtil;
@@ -162,6 +164,41 @@ public abstract class AbstractMenu implements Menu {
                 }
             });
         }
+    }
+
+    public void refreshSkullSlots(Player player, String ownerLower) {
+        if (inventory == null || showedItems == null || showedItems.isEmpty()) return;
+
+        int invSize = inventory.getSize();
+        for (Map.Entry<Integer, Item> entry : showedItems.entrySet()) {
+            int slot = entry.getKey();
+            if (slot < 0 || slot >= invSize || placedItems.containsKey(slot)) continue;
+
+            Item item = entry.getValue();
+            if (item == null) continue;
+
+            refreshSkullSlotIfMatching(slot, item, player, ownerLower);
+        }
+    }
+
+    protected void refreshSkullSlotIfMatching(int slot, Item item, Player player, String ownerLower) {
+        if (!matchesSkullOwner(item, player, ownerLower)) return;
+        ItemStack rebuilt = item.build(player, this);
+        if (rebuilt != null) {
+            inventory.setItem(slot, rebuilt);
+        }
+    }
+
+    private static boolean matchesSkullOwner(Item item, Player player, String ownerLower) {
+        for (ItemProperty prop : item.getProperties().values()) {
+            if (prop instanceof PropSkullOwner skullOwner) {
+                String resolved = skullOwner.resolveOwner(player);
+                if (resolved != null && resolved.equalsIgnoreCase(ownerLower)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     @Override
