@@ -147,8 +147,6 @@ public final class AbstractMenus extends JavaPlugin implements AbstractMenusPlug
             MenuRules.init();
             Catalogs.init();
 
-            loadMenus();
-
             getServer().getPluginManager().registerEvents(new InventoryListener(), this);
             getServer().getPluginManager().registerEvents(new ProfileStorage(), this);
             getServer().getPluginManager().registerEvents(new ChatListener(), this);
@@ -158,6 +156,11 @@ public final class AbstractMenus extends JavaPlugin implements AbstractMenusPlug
                 WGHandlers.initRegionListeners(this);
                 Logger.info("Using WorldGuard");
             }
+
+            // Defer menu loading to the first server tick so plugins that softdepend on
+            // AbstractMenus (Clans, Cases, CustomItems, etc.) finish registering their
+            // custom catalogs, actions, rules, and item properties in onEnable() first.
+            BukkitTasks.runTask(this::loadMenus);
         } catch (Exception e) {
             Logger.severe("Cannot enable plugin: " + e.getMessage());
             e.printStackTrace();
