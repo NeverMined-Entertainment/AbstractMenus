@@ -30,7 +30,7 @@ tasks.withType(JavaCompile).configureEach {
 
 
 group 'ru.abstractmenus'
-version '1.18.0'
+version '1.18.1'
 
 repositories {
     mavenLocal()
